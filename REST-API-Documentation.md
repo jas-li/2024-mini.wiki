@@ -39,23 +39,6 @@ Processes the response time data and uploads it to Firebase.
 
 	•	Uploads: JSON data containing average_response_time, min_response_time, max_response_time, score, misses, and timestamps.
 
-Example Upload Code:
-
-def scorer(t: list[int | None]) -> None:
-    data = {
-        "average_response_time": sum(t_good) / len(t_good) if t_good else None,
-        "min_response_time": min(t_good) if t_good else None,
-        "max_response_time": max(t_good) if t_good else None,
-        "score": len(t_good) / len(t),
-        "misses": t.count(None),
-        "timestamps": t
-    }
-    try:
-        response = urequests.post(database_api_url, headers={"Content-Type": "application/json"}, data=json.dumps(data))
-        response.close()
-    except Exception as e:
-        print(f"Failed to upload to Firebase: {e}")
-
 Error Handling
 
 If data upload fails, the system prints the error message.
